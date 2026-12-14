@@ -83,20 +83,7 @@ For a separately deployed frontend, set `VITE_API_BASE_URL` in `frontend/.env` t
 
 GitHub stores source and documentation; it does not run or host this backend API. Deploy the backend separately to use it outside local development.
 
-## GitHub upload checklist
 
-1. Create a new, empty repository on GitHub (do not auto-create another README, license, or `.gitignore` if uploading this package).
-2. Extract the ZIP and open the extracted project folder. Upload the files and folders inside it, or use Git from that folder:
-
-   ```powershell
-   git init
-   git add .
-   git status --short
-   git commit -m "Add IIADS source"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-ACCOUNT/image-integrity-system.git
-   git push -u origin main
-   ```
 
 3. Review `git status --short` before committing. Never commit populated `.env` files, API keys/passwords, database files, private case images, generated reports, or deployment-specific host URLs. `.gitignore` excludes common local/runtime files but does not replace reviewing the staged file list.
 
