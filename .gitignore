@@ -48,11 +48,3 @@ IIADS-*.zip
 *.sqlite3
 *.db
 .run/
-
-# Private reports, source bundles, and generated upload package
-*.docx
-IIADS*.zip
-GitHub-Upload-Package-IIADS/
-
-/GitHub-Upload-Delivery/
-/IIADS-Reports-and-Archives-NOT-FOR-GITHUB/
