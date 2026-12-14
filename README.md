@@ -7,7 +7,7 @@ IIADS is a multi-layer image-forensics application with a FastAPI backend and a 
 Install **Git** and **Docker Desktop** (with Docker Compose v2.24 or newer). Docker installs the app's Python and Node dependencies and required Linux system tools inside containers; you do not need to install Python, Node.js, PostgreSQL, Redis, or the forensic binaries on the host for this method.
 
 ```powershell
-git clone https://github.com/YOUR-ACCOUNT/image-integrity-system.git
+git clone https://github.com/amandeepkr94/image-integrity-system.git
 cd image-integrity-system
 docker compose up -d --build
 ```
