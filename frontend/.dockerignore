@@ -1,0 +1,14 @@
+# node_modules is reinstalled inside the image for the right platform, and
+# copying the host's costs a long upload for a directory that gets overwritten.
+node_modules/
+dist/
+
+# VITE_API_BASE_URL is passed as a build arg by docker-compose; a stray .env
+# in the context would silently win over it.
+.env
+.env.*
+!.env.example
+
+.run/
+*.md
+npm-debug.log*

@@ -1,0 +1,87 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: image_integrity
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  # Session TTL, the report auto-destruction timer and the device-specs
+  # response cache (spec section 2). The backend falls back to the database
+  # automatically if this service is unavailable.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+
+    # Every API key, and ADMIN_PASSWORD, come from backend/.env at RUN time.
+    # Two things this deliberately is not:
+    #   - not baked into the image (backend/.dockerignore excludes .env), so
+    #     the image carries no secrets and is safe to push;
+    #   - not duplicated key-by-key here, which used to mean a new provider
+    #     had to be added in two files and was silently missing if you forgot.
+    # `required: false` keeps the stack starting when the file is absent; the
+    # app then reports each provider as not configured, which is correct.
+    env_file:
+      - path: ./backend/.env
+        required: false
+
+    # Only the settings that MUST differ inside the container. These are
+    # listed after env_file and therefore override it - a blank DATABASE_URL
+    # in backend/.env cannot drag the container back to SQLite.
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@postgres:5432/image_integrity
+      REDIS_URL: redis://redis:6379/0
+      # The browser talks to the frontend on :3000, not to Vite on :5173.
+      CORS_ORIGINS: "http://localhost:3000,http://localhost:80"
+      # backend/.env may point this at a Windows path like
+      # C:\Program Files\Tesseract-OCR\tesseract.exe for the host install.
+      # That path does not exist in this Linux image, where tesseract is on
+      # PATH already - so blank it, and config.env() treats blank as unset.
+      TESSERACT_CMD: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - backend_static:/app/app/static
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ""
+        VITE_MAX_UPLOAD_MB: "150"
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
+  backend_static:

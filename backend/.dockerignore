@@ -1,0 +1,32 @@
+# Keep secrets OUT of the image. `COPY . .` would otherwise bake the live
+# .env - Google Maps, SerpAPI, MobileAPI, Hive, Sightengine keys and the admin
+# password - into a layer that travels with the image to anyone who pulls it.
+# Container config comes from docker-compose's `environment:` block instead.
+.env
+.env.*
+!.env.example
+
+# The host virtual environment is ~370 MB of Linux-incompatible Windows
+# binaries. The image installs its own from requirements.txt.
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Case data: someone else's evidence does not belong in a shipped image.
+image_integrity.db
+*.db
+app/static/uploads/*
+app/static/ela/*
+app/static/faces/*
+app/static/ocr/*
+app/static/enhanced/*
+app/static/stego/*
+app/static/segments/*
+app/static/devices/*
+!app/static/**/.gitkeep
+
+# Host-only launcher bookkeeping and docs.
+.run/
+*.md

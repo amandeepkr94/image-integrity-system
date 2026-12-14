@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Backend runtime data
+backend/.env
+backend/image_integrity.db
+backend/app/static/uploads/*
+backend/app/static/ela/*
+backend/app/static/faces/*
+backend/app/static/stego/*
+backend/app/static/ocr/*
+backend/app/static/enhanced/*
+backend/app/static/segments/*
+backend/app/static/devices/*
+!backend/app/static/uploads/.gitkeep
+!backend/app/static/ela/.gitkeep
+!backend/app/static/faces/.gitkeep
+!backend/app/static/stego/.gitkeep
+!backend/app/static/ocr/.gitkeep
+!backend/app/static/enhanced/.gitkeep
+!backend/app/static/segments/.gitkeep
+!backend/app/static/devices/.gitkeep
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Share bundles built by make-zip.ps1
+IIADS-*.zip
+
+# Local configuration, database and generated evidence
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+.run/
+
+# Private reports, source bundles, and generated upload package
+*.docx
+IIADS*.zip
+GitHub-Upload-Package-IIADS/
+
+/GitHub-Upload-Delivery/
+/IIADS-Reports-and-Archives-NOT-FOR-GITHUB/

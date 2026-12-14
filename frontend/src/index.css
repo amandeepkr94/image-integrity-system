@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --page-bg: #6591a2;
+  --scrollbar: #1baa89;
+}
+
+html,
+body {
+  background-color: var(--page-bg);
+  /* The page never scrolls sideways. Anything genuinely wider than the
+     viewport (tables, hashes) scrolls inside its own overflow-x-auto box. */
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+@keyframes pipe-flow-x { to { background-position: 16px 0; } }
+@keyframes pipe-flow-y { to { background-position: 0 16px; } }
+
+.pipe-flow-x {
+  background-image: repeating-linear-gradient(90deg, #22d3ee 0 6px, transparent 6px 16px);
+  animation: pipe-flow-x 1.2s linear infinite;
+}
+.pipe-flow-y {
+  background-image: repeating-linear-gradient(180deg, #22d3ee 0 6px, transparent 6px 16px);
+  animation: pipe-flow-y 1.2s linear infinite;
+}
+.pipe-fast { animation-duration: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe-flow-x, .pipe-flow-y { animation: none; }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(34, 211, 238, 0.45);
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}

@@ -1,0 +1,48 @@
+# --- Web framework -----------------------------------------------------------
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+# Not imported by this project's code, but FastAPI needs it at runtime to parse
+# the multipart body of an upload - without it /api/analyze fails at import.
+python-multipart==0.0.9
+
+# --- Imaging & analysis ------------------------------------------------------
+Pillow==13.0.0
+# Adds HEIC/HEIF decoding and AVIF support on builds where Pillow has no AVIF
+# codec. Registration happens once in services/imaging.py.
+pillow-heif==1.8.1
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+# Module 08's pairs-of-values test needs scipy.stats.chi2.
+scipy==1.14.1
+jpeglib==1.0.2                   # original quantized JPEG coefficients for Module 08
+# Module 08 bounded deep scan. This package also installs its compatible
+# Binwalk Python fork for internal candidate inspection; the standalone scan
+# uses Debian's newer /usr/bin/binwalk explicitly.
+stegoveritas==1.11
+ImageHash==4.3.1                 # Module 06 perceptual hash
+exifread==3.0.0                  # Module 02 EXIF parsing
+defusedxml==0.7.1                # Safe parsing for Pillow's XMP metadata reader
+geopy==2.4.1                     # Module 03 reverse geocoding
+
+# --- Storage, config, HTTP ---------------------------------------------------
+SQLAlchemy==2.0.35
+python-dotenv==1.0.1
+requests==2.32.3
+bcrypt==4.2.0
+reportlab==4.4.10                # server-rendered PDF report
+
+# --- Optional at runtime -----------------------------------------------------
+# Only needed when DATABASE_URL points at Postgres (see docker-compose.yml).
+# The default SQLite path does not use it.
+psycopg2-binary==2.9.9
+# Session TTL / report reaper / device cache. Falls back to the database when
+# REDIS_URL is unset, so the project runs without a Redis server.
+redis==5.0.8
+
+# --- Needs a system binary too -----------------------------------------------
+# Module 01 true MIME sniffing (needs the libmagic library; on Windows the
+# python-magic-bin wheel ships it). Falls back to extension checks without it.
+python-magic==0.4.27
+# Module 12 OCR (needs the tesseract-ocr binary on PATH, or set TESSERACT_CMD).
+# Without it Module 12 reports itself unavailable; nothing else is affected.
+pytesseract==0.3.13
